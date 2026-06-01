@@ -4,6 +4,7 @@ SCREEN_HEIGHT = 720
 
 # thickness of line
 LINE_WIDTH = 2
+SHOT_RADIUS = 5
 
 # player
 PLAYER_RADIUS = 20

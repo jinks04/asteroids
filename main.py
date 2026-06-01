@@ -1,7 +1,9 @@
 import pygame
+import sys
 from constants import SCREEN_WIDTH
 from constants import SCREEN_HEIGHT
 from logger import log_state
+from logger import log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
@@ -62,6 +64,12 @@ def main():
 
         # refresh screen
         pygame.display.flip()
+
+        for ast in asteroids:
+            if ast.collides_with(player) == True:
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
         
 
         # limt framerate
