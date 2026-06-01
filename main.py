@@ -9,6 +9,7 @@ from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from shot import Shot
 
+
 def main():
     #print("Starting Asteroids with pygame version: VERSION")
     #print(
@@ -74,6 +75,13 @@ def main():
                 print("Game over!")
                 sys.exit()
         
+
+        for ast in asteroids:
+            for shot in shots:
+                if ast.collides_with(shot):
+                    log_event("asteroid_shot")
+                    ast.kill()
+                    shot.kill()
 
         # limt framerate
         dt = clock.tick(60) / 1000
