@@ -16,11 +16,11 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
     dt = 0.0
-    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
-    updateble = pygame.sprite.Group()
+    
+    updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
-    Player.containers = (updateble, drawable)
-
+    Player.containers = (updatable, drawable)
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     # infinite loop
     while True:
@@ -37,17 +37,20 @@ def main():
             
         # game mechanics
 
-        #group update test
-        
+        #groups
+        #rotate and move player
+        updatable.update(dt)
 
-        #rotate
-        player.update(dt)
-        # black screen    
+        # black screen 
         screen.fill("black")
-        # draw player
-        player.draw(screen)
+
+        # draw player and later rest of things
+        for dr in drawable:  
+            dr.draw(screen)
+
         # refresh screen
         pygame.display.flip()
+        
 
         # limt framerate
         dt = clock.tick(60) / 1000
