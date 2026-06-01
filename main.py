@@ -17,6 +17,9 @@ def main():
     clock = pygame.time.Clock()
     dt = 0.0
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    updateble = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updateble, drawable)
 
 
     # infinite loop
@@ -34,6 +37,11 @@ def main():
             
         # game mechanics
 
+        #group update test
+        
+
+        #rotate
+        player.update(dt)
         # black screen    
         screen.fill("black")
         # draw player
