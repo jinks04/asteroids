@@ -4,20 +4,41 @@ from constants import SCREEN_HEIGHT
 from logger import log_state
 
 def main():
-    print("Starting Asteroids with pygame version: VERSION")
-    print(
-        f"Screen width: {SCREEN_WIDTH}"
-        f"Screen height: {SCREEN_HEIGHT}"
-    )
+    #print("Starting Asteroids with pygame version: VERSION")
+    #print(
+    #    f"Screen width: {SCREEN_WIDTH}"
+    #    f"Screen height: {SCREEN_HEIGHT}"
+    #)
+
+    #init pygame and variables
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    clock = pygame.time.Clock()
+    dt = 0.0
+
+
+    # infinite loop
     while True:
-            log_state()
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    return
-            screen.fill("black")
-            pygame.display.flip()
+
+        # loging to file
+        log_state()
+
+        # start game event queue
+        for event in pygame.event.get():
+
+            #close game if window closed
+            if event.type == pygame.QUIT:
+                return
+            
+        # game mechanics
+
+        # black screen    
+        screen.fill("black")
+        # refresh screen
+        pygame.display.flip()
+
+        # limt framerate
+        dt = clock.tick(60) / 1000
 
 if __name__ == "__main__":
     main()
